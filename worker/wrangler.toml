@@ -2,6 +2,16 @@ name = "portfolio-contact"
 main = "contact-worker.js"
 compatibility_date = "2026-01-01"
 
+[vars]
+# Only this origin may call the Worker (checked server-side too).
+ALLOWED_ORIGIN = "https://umitaltinozzz.github.io"
+
+# Per-IP rate limit: 5 messages per minute.
+[[ratelimits]]
+name = "CONTACT_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
 # Deploy:
 #   cd portfolio-site/worker
 #   npx wrangler deploy
