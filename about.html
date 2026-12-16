@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Ümit Altınöz</title>
+  <meta name="description" content="Ümit Altınöz — Computer Engineering student at Beykent University, founder of Elphisia, builder of secure software foundations.">
+  <meta property="og:title" content="About — Ümit Altınöz">
+  <meta property="og:description" content="Computer Engineering student at Beykent University, founder of Elphisia.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>Ümit Altınöz</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro">
+      <p class="eyebrow">About</p>
+      <h1>I build the plumbing that makes software trustworthy.</h1>
+    </section>
+
+    <section class="container about-grid">
+      <div class="about-main">
+        <p>I’m Ümit Altınöz, a Computer Engineering student at Beykent University and the founder of Elphisia. I build the plumbing that makes software trustworthy — security checks that look at what’s really running, and a SaaS base where one customer’s data never leaks into another’s.</p>
+        <p>My work sits in security tooling, multi-tenant SaaS infrastructure, and e-commerce operations. I care about systems that are honest about what they know: when data is missing or stale, they say so instead of showing green.</p>
+        <h2>What I’m building now</h2>
+        <ul class="plain-list">
+          <li><strong>SecMon</strong> — an open-source, local-first security monitor that checks whether a dependency fixed in the repo is still running in production.</li>
+          <li><strong>Elphisia SaaS Core</strong> — the shared base for Elphisia products: auth, organizations, roles, billing, AI gateway, dashboard, and API, with server-side tenant isolation.</li>
+          <li><strong>LUVAS</strong> — my own e-commerce brand, sold across 100 gas-station retail points.</li>
+        </ul>
+        <h2>Why this site exists</h2>
+        <p>A CV lists roles and coursework, but it can’t prove that I can design and ship the security and multi-tenancy foundations a real product depends on. This site shows the shipped work and the decisions behind it.</p>
+      </div>
+      <aside class="about-aside">
+        <h2>Links</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/umitaltinozzz" rel="noopener">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/umitaltinoz" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:umitaltinozz@gmail.com">Email</a></li>
+        </ul>
+        <div class="aside-cta">
+          <p>Want to talk about a project or a role?</p>
+          <a class="btn" href="mailto:umitaltinozz@gmail.com?subject=15-minute%20call">Email me to book a 15-minute call</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year">2026</span> Ümit Altınöz</p>
+      <nav aria-label="Social links">
+        <a href="https://github.com/umitaltinozzz" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/umitaltinoz" rel="noopener">LinkedIn</a>
+        <a href="mailto:umitaltinozz@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

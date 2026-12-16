@@ -1,0 +1,13 @@
+name = "portfolio-contact"
+main = "contact-worker.js"
+compatibility_date = "2026-01-01"
+
+# Deploy:
+#   cd portfolio-site/worker
+#   npx wrangler deploy
+# Set at least one delivery secret:
+#   npx wrangler secret put WEBHOOK_URL        (Discord or Slack incoming webhook)
+#   npx wrangler secret put RESEND_API_KEY     (optional email delivery)
+#   npx wrangler secret put TO_EMAIL           (your email, with Resend)
+# Then put the resulting https://...workers.dev/contact URL into
+# portfolio-site/script.js (window.CONTACT_ENDPOINT) and contact.html data-endpoint.

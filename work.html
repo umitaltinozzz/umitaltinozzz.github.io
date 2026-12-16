@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Ümit Altınöz</title>
+  <meta name="description" content="Case studies: SecMon, Elphisia SaaS Core, and e-commerce operations for Romanson Official and LUVAS.">
+  <meta property="og:title" content="Work — Ümit Altınöz">
+  <meta property="og:description" content="SecMon, Elphisia SaaS Core, and e-commerce operations — real decisions and honest outcomes.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>Ümit Altınöz</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro">
+      <p class="eyebrow">Case studies</p>
+      <h1>Work that speaks for itself.</h1>
+      <p class="lead">Each case is a real project: the problem, what I did and decided, what came of it — including what I would do differently.</p>
+    </section>
+
+    <article id="secmon" class="container case">
+      <header class="case-header">
+        <p class="tag">Open source · Rust · Tauri · local MCP</p>
+        <h2>SecMon — Security Monitor</h2>
+      </header>
+      <div class="case-body">
+        <figure class="case-figure">
+          <img src="assets/secmon-demo.gif" alt="SecMon demo showing a fixed dependency in the repo while production is still affected" loading="lazy">
+          <figcaption>Demo recorded with sample data — not a real scan.</figcaption>
+        </figure>
+        <div class="case-text">
+          <h3>The problem</h3>
+          <p>You fix a vulnerable dependency in the repo, but production keeps running the old version — and most scanners only look at the repo. “Fixed” ends up meaning “fixed on paper.” SecMon’s line: <em>You fixed it in the repo. Is production still vulnerable?</em></p>
+
+          <h3>What I did and decided</h3>
+          <ul>
+            <li>Built it <strong>local-first</strong>: no account, no cloud dashboard. Code, lockfiles, and inventory stay on the user’s device unless they approve a specific transfer.</li>
+            <li>Added a <strong>read-only Linux agent</strong> (x86_64 and ARM64) that reports what is actually installed and running over pinned SSH. No remote-command feature, fixed collectors list, never needs root; every collection needs user approval.</li>
+            <li>Hard rule: <strong>missing, stale, or unsupported data is never shown as safe.</strong></li>
+            <li>Built <strong>on existing scanners</strong> (OSV-Scanner, Trivy, Semgrep as local adapters) instead of replacing them.</li>
+            <li>Connected coding agents (Claude Code, Codex, OpenCode) through a local MCP server; fixes are prepared in an isolated Git worktree and applied only after approval.</li>
+          </ul>
+
+          <h3>What came of it</h3>
+          <p>Open source (Apache-2.0), public on GitHub, about 230 commits since Oct 24, 2026. CI is green on Windows, macOS, and Linux, with secret scanning, push protection, and CodeQL on. Pre-release 0.1.0: no signed installers yet, no published release, 5 GitHub stars.</p>
+
+          <h3>What I’d do differently</h3>
+          <p>Make the development steps public as I go.</p>
+
+          <p class="stack"><strong>Stack:</strong> Rust, Tauri, SQLite (sqlx), CLI + Git hooks, local MCP server; SARIF / CycloneDX / OpenVEX reports; data from OSV, GHSA, CISA KEV, EPSS.</p>
+          <p><a class="text-link" href="https://github.com/umitaltinozzz" rel="noopener">GitHub profile →</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article id="elphisia" class="container case">
+      <header class="case-header">
+        <p class="tag">SaaS Core · TypeScript · PostgreSQL · Node 24</p>
+        <h2>Elphisia — SaaS Core</h2>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <h3>The problem</h3>
+          <p>Every new SaaS product would need the same groundwork again: sign-in, organizations and members, roles and permissions, billing and credits, an AI gateway, a dashboard, an API. Rebuilding that for each product is slow and easy to get wrong — especially keeping one customer’s data away from another’s.</p>
+
+          <h3>What I did and decided</h3>
+          <ul>
+            <li>Building one <strong>sector-neutral Core</strong> that every product sits on; a new product adds only its own domain logic.</li>
+            <li><strong>One codebase, two companies:</strong> the same product is sold by Mutfak Yazılım (Turkey: TRY, e-Fatura, KVKK) and by Elphisia (US LLC: USD, GDPR). Country, currency, invoicing, and legal text are configuration, not code.</li>
+            <li><strong>Tenant isolation enforced on the server</strong> (application layer + Postgres row-level security), with cross-tenant tests. Permissions and quotas are never checked only in the UI.</li>
+            <li>Kept the first pilot brand (<strong>LUVAS</strong>, my own e-commerce brand) as an <strong>ordinary tenant</strong>, with no special-case code.</li>
+            <li>Every architecture choice goes into a written decision log. Copyleft / source-available code (AGPL, ELv2) is kept out by default.</li>
+          </ul>
+
+          <h3>What came of it</h3>
+          <p>In progress, not launched publicly yet. As of Dec 16, 2026: <strong>20 of 32 build stages complete (62.5%)</strong>, 12 more done with gaps, about 360 commits. Repo is private. The first product on top of it (Marketing Cloud) has not been started yet, and there are no paying users.</p>
+
+          <h3>What I’d do differently</h3>
+          <p>I would build the shared SaaS Core first from the start.</p>
+
+          <p class="stack"><strong>Stack:</strong> TypeScript, Node 24, pnpm monorepo, PostgreSQL with row-level security, Better Auth, Docker, self-hosted on OpenShip. Dashboard: Next.js.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-figure">
+            <img src="assets/elphisia-home.png" alt="Elphisia dashboard home screen in light theme" loading="lazy">
+            <figcaption>Elphisia dashboard — home</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="assets/elphisia-roles.png" alt="Elphisia roles and permissions screen" loading="lazy">
+            <figcaption>Roles and permissions — enforced server-side</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article id="ecommerce" class="container case">
+      <header class="case-header">
+        <p class="tag">Shopify · E-commerce operations</p>
+        <h2>E-commerce operations — Romanson Official &amp; LUVAS</h2>
+      </header>
+      <div class="case-body single">
+        <div class="case-text">
+          <h3>The problem</h3>
+          <p>A new Shopify store (Romanson Official, licensed Warner Bros. / DC products: 49 car fragrances live, 29 neck pillows “coming soon”) needed payments, order operations, invoicing, and shipping to work together. Product, price, and stock had to have <strong>one source of truth</strong>.</p>
+
+          <h3>What I did and decided</h3>
+          <ul>
+            <li>Made <strong>Shopify the only place</strong> product, price, and stock change; Sopyo pulls from it and sends orders to Paraşüt for invoicing; PayTR for card payments; Kargonomi for shipping and returns.</li>
+            <li>Renamed and rewrote <strong>78 products</strong> in Turkish and English, with <strong>permanent redirects for all 78 old URLs</strong>. Kept IDs, SKUs, barcodes, prices, stock, and images, and saved a rollback file.</li>
+            <li>Added a “corporate invoice” box to the cart (company, tax number, tax office), because adding a field to Shopify’s checkout needs Shopify Plus.</li>
+            <li>Wrote down the traps, e.g. saving a product in Sopyo writes it back to Shopify, so a rename must be done in both.</li>
+          </ul>
+
+          <h3>What came of it</h3>
+          <p>Romanson Official went live on <strong>Oct 3, 2026</strong>. A test order synced to Sopyo. 495 internal links checked in TR + EN, none broken. Return, damaged-item, partial-return, and chargeback procedures written and approved.</p>
+          <p>I also run my own brand <strong>LUVAS</strong> (<a href="https://luvas.com.tr" rel="noopener">luvas.com.tr</a>), now sold across <strong>100 different gas-station retail points</strong>.</p>
+
+          <h3>What I’d do differently</h3>
+          <p>Write the Sopyo ↔ Shopify sync rules down before renaming products, so the rename checklist starts from one documented source.</p>
+
+          <p class="stack"><strong>Stack:</strong> Shopify (Liquid theme, Shopify CLI), Sopyo, Paraşüt, PayTR, Kargonomi, Cloudflare DNS, Google Merchant Center, Search Console.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="container cta-band">
+      <h2>Have a workflow or foundation that needs to hold up?</h2>
+      <p>Tell me what you are building. I will tell you straight whether I can help.</p>
+      <a class="btn" href="mailto:umitaltinozz@gmail.com?subject=15-minute%20call">Email me to book a 15-minute call</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year">2026</span> Ümit Altınöz</p>
+      <nav aria-label="Social links">
+        <a href="https://github.com/umitaltinozzz" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/umitaltinoz" rel="noopener">LinkedIn</a>
+        <a href="mailto:umitaltinozz@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

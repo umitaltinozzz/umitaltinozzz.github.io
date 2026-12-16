@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Ümit Altınöz</title>
+  <meta name="description" content="Email Ümit Altınöz to book a 15-minute call about secure software foundations, security tooling, or SaaS infrastructure.">
+  <meta property="og:title" content="Contact — Ümit Altınöz">
+  <meta property="og:description" content="Email me to book a 15-minute call.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>Ümit Altınöz</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Got a foundation that needs to hold up?</h1>
+      <p class="lead">Tell me what you are building. I will tell you straight whether I can help.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:umitaltinozz@gmail.com?subject=15-minute%20call">Email me to book a 15-minute call</a>
+      </div>
+      <p class="small-note">Or email directly: <a href="mailto:umitaltinozz@gmail.com">umitaltinozz@gmail.com</a></p>
+    </section>
+
+    <section class="container section contact-grid">
+      <div class="contact-card">
+        <h2>Send a message</h2>
+        <form id="contact-form" class="contact-form" data-endpoint="https://YOUR-WORKER.workers.dev/contact" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">What are you building?</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit">Send message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <noscript><p>JavaScript is off — please <a href="mailto:umitaltinozz@gmail.com">email me directly</a>.</p></noscript>
+      </div>
+      <div class="contact-card">
+        <h2>What happens next</h2>
+        <p>I read every message myself. If your problem sounds like something I can help with, I will reply with a couple of times for a 15-minute call.</p>
+        <p>Useful things to include: what you are building, what is stuck, and the rough timeline.</p>
+        <h2>Other links</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/umitaltinozzz" rel="noopener">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/umitaltinoz" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year">2026</span> Ümit Altınöz</p>
+      <nav aria-label="Social links">
+        <a href="https://github.com/umitaltinozzz" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/umitaltinoz" rel="noopener">LinkedIn</a>
+        <a href="mailto:umitaltinozz@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
