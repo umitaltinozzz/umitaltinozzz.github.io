@@ -8,10 +8,17 @@
   <meta property="og:title" content="Contact — Ümit Altınöz">
   <meta property="og:description" content="Email me to book a 15-minute call.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://umitaltinozzz.github.io/contact.html">
+  <meta property="og:image" content="https://umitaltinozzz.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://umitaltinozzz.github.io/contact.html">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -49,15 +56,15 @@
         <form id="contact-form" class="contact-form" data-endpoint="https://portfolio-contact.umiqi.workers.dev/contact" novalidate>
           <div class="field">
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
           </div>
           <div class="field">
             <label for="message">What are you building?</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea id="message" name="message" rows="5" maxlength="4000" required></textarea>
           </div>
           <div class="honeypot" aria-hidden="true">
             <label for="website">Leave this empty</label>

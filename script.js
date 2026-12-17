@@ -39,6 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      if (status) {
+        status.textContent = "That email address doesn't look right. Please check it.";
+        status.className = "form-status error";
+      }
+      return;
+    }
+
     const endpoint = form.dataset.endpoint || window.CONTACT_ENDPOINT;
     if (!endpoint || endpoint.includes("YOUR-WORKER")) {
       if (status) {
@@ -66,6 +74,16 @@ document.addEventListener("DOMContentLoaded", () => {
           message: data.message,
         }),
       });
+      if (res.status === 400 || res.status === 429) {
+        const body = await res.json().catch(() => ({}));
+        if (status) {
+          status.textContent = res.status === 429
+            ? "Too many messages from your connection. Please wait a minute and try again."
+            : `Please check the form: ${body.error || "something is missing"}.`;
+          status.className = "form-status error";
+        }
+        return;
+      }
       if (!res.ok) throw new Error("Request failed");
       form.reset();
       if (status) {
