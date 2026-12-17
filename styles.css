@@ -293,11 +293,13 @@ p { margin: 0 0 1rem; }
 .field input, .field textarea {
   width: 100%;
   font: inherit;
+  font-size: 16px;
   color: var(--ink);
   background: #fff;
   border: 1px solid #9AA8B8;
   border-radius: 8px;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.8rem;
+  min-height: 44px;
 }
 .field textarea { resize: vertical; min-height: 120px; }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -344,10 +346,14 @@ p { margin: 0 0 1rem; }
     padding: 0.5rem 1.25rem 0.75rem;
   }
   .site-nav.open { display: flex; }
-  .site-nav a { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .site-nav a { padding: 0.75rem 0; border-bottom: 1px solid var(--line); min-height: 44px; display: flex; align-items: center; }
   .site-nav a:last-child { border-bottom: 0; }
   .nav-wrap { position: relative; }
   .actions .btn { width: 100%; }
+  .btn { min-height: 48px; }
+  .auth-link, .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-wrap a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.2rem; }
+  .brand { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
