@@ -1,5 +1,6 @@
 // Cloudflare Worker — contact form endpoint
-// Deploy with wrangler. Set secret WEBHOOK_URL (Discord/Slack webhook) OR RESEND_API_KEY + TO_EMAIL.
+// Deploy with wrangler. Messages always go to the INBOX KV namespace; optional extra delivery:
+// secret WEBHOOK_URL (Discord/Slack webhook) and/or RESEND_API_KEY + TO_EMAIL.
 // Route: POST /contact with JSON {name, email, message}
 //
 // Abuse controls:
@@ -73,6 +74,15 @@ export default {
 
     try {
       let sent = false;
+
+      // Inbox: store every message in KV (read it in the Cloudflare dashboard). Kept 90 days.
+      if (env.INBOX) {
+        const at = new Date().toISOString();
+        await env.INBOX.put(`msg:${at}:${crypto.randomUUID()}`, JSON.stringify({ at, name, email, message }), {
+          expirationTtl: 60 * 60 * 24 * 90,
+        });
+        sent = true;
+      }
 
       if (env.WEBHOOK_URL) {
         const chatText = slackEscape(text).slice(0, 1900);

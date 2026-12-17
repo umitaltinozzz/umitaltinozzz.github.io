@@ -6,6 +6,11 @@ compatibility_date = "2026-01-01"
 # Only this origin may call the Worker (checked server-side too).
 ALLOWED_ORIGIN = "https://umitaltinozzz.github.io"
 
+# Inbox: every message is stored here (Cloudflare dashboard → Storage → KV → INBOX). Kept 90 days.
+[[kv_namespaces]]
+binding = "INBOX"
+id = "606f5392f28c41d4bb0006fc6babb6ad"
+
 # Per-IP rate limit: 5 messages per minute.
 [[ratelimits]]
 name = "CONTACT_LIMITER"
