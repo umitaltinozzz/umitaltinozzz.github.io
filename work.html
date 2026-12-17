@@ -76,7 +76,7 @@
           <p>Make the development steps public as I go.</p>
 
           <p class="stack"><strong>Stack:</strong> Rust, Tauri, SQLite (sqlx), CLI + Git hooks, local MCP server; SARIF / CycloneDX / OpenVEX reports; data from OSV, GHSA, CISA KEV, EPSS.</p>
-          <p><a class="text-link" href="https://github.com/umitaltinozzz" rel="noopener">GitHub profile →</a></p>
+          <p><a class="text-link" href="https://github.com/umitaltinozzz/security-monitor" rel="noopener">View the SecMon repository →</a></p>
         </div>
       </div>
     </article>
@@ -94,14 +94,21 @@
           <h3>What I did and decided</h3>
           <ul>
             <li>Building one <strong>sector-neutral Core</strong> that every product sits on; a new product adds only its own domain logic.</li>
-            <li><strong>One codebase, two companies:</strong> the same product is sold by Mutfak Yazılım (Turkey: TRY, e-Fatura, KVKK) and by Elphisia (US LLC: USD, GDPR). Country, currency, invoicing, and legal text are configuration, not code.</li>
+            <li><strong>Two companies, one codebase:</strong> Turkey (Mutfak Yazılım: TRY, e-Fatura, KVKK) and US (Elphisia: USD, GDPR) are configuration, not code.</li>
             <li><strong>Tenant isolation enforced on the server</strong> (application layer + Postgres row-level security), with cross-tenant tests. Permissions and quotas are never checked only in the UI.</li>
             <li>Kept the first pilot brand (<strong>LUVAS</strong>, my own e-commerce brand) as an <strong>ordinary tenant</strong>, with no special-case code.</li>
             <li>Every architecture choice goes into a written decision log. Copyleft / source-available code (AGPL, ELv2) is kept out by default.</li>
           </ul>
 
+          <h3>Cross-tenant test (redacted)</h3>
+          <pre class="test-snippet">// Tenant A asks for Tenant B's organization record
+const res = await api.get(`/organizations/${tenantB.id}`, { as: tenantA });
+expect(res.status).toBe(404); // denied at the application layer
+// Postgres RLS: SELECT ... WHERE organization_id = tenantA returns 0 rows for tenantB</pre>
+          <p>Where denial is enforced: the application-layer guard rejects the request, and row-level security backs it up at the database.</p>
+
           <h3>What came of it</h3>
-          <p>In progress, not launched publicly yet. As of Dec 16, 2026: <strong>20 of 32 build stages complete (62.5%)</strong>, 12 more done with gaps, about 360 commits. Repo is private. The first product on top of it (Marketing Cloud) has not been started yet, and there are no paying users.</p>
+          <p>In progress, not launched publicly yet. As of Dec 16, 2026: <strong>20 of 32 build stages complete (62.5%)</strong>, 12 more done with gaps, about 360 commits. Repo is private. The first product on top of it is in active development, and there are no paying users yet.</p>
 
           <h3>What I’d do differently</h3>
           <p>I would build the shared SaaS Core first from the start.</p>

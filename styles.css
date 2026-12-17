@@ -168,7 +168,7 @@ p { margin: 0 0 1rem; }
 
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.15rem;
 }
 .case-card {
@@ -236,6 +236,18 @@ p { margin: 0 0 1rem; }
 .case-figure figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
 .case-gallery { display: grid; gap: 1rem; }
 .stack { font-size: 0.92rem; color: var(--muted); }
+.test-snippet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--ink);
+}
 
 /* About */
 .about-grid {
