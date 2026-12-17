@@ -342,3 +342,17 @@ p { margin: 0 0 1rem; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Phone fix (17 Dec 2026): tap targets at least 44px tall on touch screens */
+@media (pointer: coarse), (max-width: 640px) {
+  .footer-wrap a,
+  .case-card h3 a,
+  .text-link,
+  main li a,
+  main p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer-wrap nav { gap: 1.25rem; }
+}
