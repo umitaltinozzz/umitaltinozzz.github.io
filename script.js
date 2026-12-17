@@ -1,5 +1,5 @@
 // Set this to your deployed Cloudflare Worker URL before deploying the site.
-window.CONTACT_ENDPOINT = "https://YOUR-WORKER.workers.dev/contact";
+window.CONTACT_ENDPOINT = "https://portfolio-contact.umiqi.workers.dev/contact";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Mobile nav
